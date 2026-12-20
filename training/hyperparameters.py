@@ -1,6 +1,7 @@
 from pathlib import Path
 import json
 import os
+from copy import deepcopy
 from dataclasses import dataclass
 from typing import List
 
@@ -100,4 +101,5 @@ def available_scales(simple_names=False):
 def get_scale_config(scale):
     if scale not in SCALE_CONFIGS:
         raise ValueError(f"Unknown scale: {scale}. Please use one of {available_scales()}")
-    return SCALE_CONFIGS[scale]
+    # update_config applies run-specific overrides in place.
+    return deepcopy(SCALE_CONFIGS[scale])

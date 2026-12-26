@@ -84,7 +84,7 @@ def main(args, dcnlp_arg_names):
         str(i)
         for k, v in vars(args).items()
         for i in [f"--{k}", v]
-        if k not in dcnlp_arg_names and v and k != "suffixes"
+        if k not in dcnlp_arg_names and (v or k == "seed") and k != "suffixes"
     ]
 
     tokenize_shuffle_args.append("--suffixes")
